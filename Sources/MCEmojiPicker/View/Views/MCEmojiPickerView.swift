@@ -126,6 +126,10 @@ final class MCEmojiPickerView: UIView {
     
     override func draw(_ rect: CGRect) {
         super.draw(rect)
+        // draw(_:) can run more than once (iOS 26 renders the popover in two
+        // passes); the setup below is one-time — without this guard every
+        // extra pass appends a full duplicate set of category views.
+        guard categoryViews.isEmpty else { return }
         setupCategoryViews()
         setupCollectionViewLayout()
         setupCollectionViewBottomInsets()
